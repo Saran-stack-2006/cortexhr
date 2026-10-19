@@ -2,7 +2,7 @@
 import numpy as np, pandas as pd
 from pathlib import Path
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_score, recall_score, f1_score
-DATA = Path("../03_Data/csv")
+DATA = Path(__file__).resolve().parent.parent / 'csv'
 def load(sheet): return pd.read_csv(DATA / f"{sheet}.csv")
 def risk_bands(scores):
     """High = top 10% of scores, Medium = next 20%, Low = the rest (the company's rule)."""
