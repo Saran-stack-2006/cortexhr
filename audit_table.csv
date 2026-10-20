@@ -11,7 +11,7 @@ Negative experience,total_experience_years,10,"Set to NaN, impute"
 Attendance above 100%,attendance_rate_3m,2,Cap at 1.0
 WFH share below 0,wfh_share_3m,190,Clip to 0
 WFH share above 1,wfh_share_3m,23,Clip to 1
-Extreme pay outlier,annual_fixed_pay,2 above 5M (max 18.7M),"Check, cap or log-transform"
+Extreme pay outlier,annual_fixed_pay,"3 (EMP-0034, EMP-0433, EMP-0601), 10x too high","Check, cap or log-transform"
 Duplicate employee_id,employee_id,6,Inspect; drop repeats or group-aware split
 Missing engagement score,last_engagement_score,528,Impute inside the pipeline; add missing flag
 Missing raise %,last_raise_pct,202,Impute; add missing flag
@@ -19,5 +19,8 @@ Missing performance rating,last_performance_rating,182,Impute; add missing flag
 Missing commute distance,commute_distance_km,55,Impute with median
 Missing education,highest_education,15,Fill with 'Unknown'
 Months since promotion missing,months_since_last_promotion,"1,459",Means never promoted; fill with a flag
-Real rows mixed with synthetic,source,"2,000 extension vs 389 real",Report results on real rows too
+Real rows mixed with synthetic,source,"2,000 extension vs 383 real (+6 duplicates)",Report results on real rows too
 ID columns,"row_id, employee_id","2,389",Drop from features
+Inconsistent city spelling,work_location,13,"Standardise to one name per city (Madras to Chennai, Bangalore to Bengaluru)"
+Salary typo (10x too high),annual_fixed_pay,"3 (EMP-0034, EMP-0433, EMP-0601)",Divide by 10 or set to NaN and impute
+Exact duplicate rows (ignoring row_id),whole row,6 (appended at the end),drop_duplicates before splitting
