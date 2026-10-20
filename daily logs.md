@@ -1,0 +1,20 @@
+Date: 19 Oct 2026
+
+Done today: Completed Task 1. Set up my workspace (Python 3.12, Git, VS Code, virtual environment, private GitHub repository cortexhr). Audited the attrition dataset and found 25 problems, including 5 leakage columns (exit_date, exit_reason, exit_interview_done, fnf_settlement_amount, resignation_date) and a second label, voluntary_left_within_12m. Proved the leakage with AUC 1.0. Showed that an "always stay" model gets 0.854 accuracy but 0.0 recall. Compared my audit with the answer key and found I had missed 13 inconsistent city spellings and one salary typo.
+
+Doing next: Task 2, the reusable feature pipeline.
+
+Blocked by: Git was not recognised in Command Prompt. I fixed it by adding Git to PATH.
+
+One thing I learned: A column that holds information from after the outcome gives a perfect score that means nothing, so I must check for leakage before modelling.
+
+
+Date: 20 Oct 2026
+
+Done today: Completed Tasks 2, 3, 4 and 5. Task 2: built features.py with a Cleaner and build_pipeline() (drops leaks, fixes audit problems, adds the raise_gap_ratio feature, imputes, scales and one-hot encodes). The 3-row test gave shape (3, 127) with 0 NaNs and the target never used as input. Task 3: trained Dummy, Logistic and Decision Tree baselines with stratified 5-fold cross-validation (Dummy ROC-AUC 0.499, Logistic 0.706 against a benchmark of 0.713, Tree depth 4 0.640 against 0.650). The unlimited tree scored 1.0 on training data but 0.559 in cross-validation, which is overfitting. Task 4: evaluated the model with PR-AUC, a calibration chart, a lift chart and High/Medium/Low risk bands (High band holds 21% of leavers, lift 2.07x) and wrote the manager note. Task 5: built an attendance anomaly detector with IsolationForest plus rules (precision 0.482, recall 0.820, above the 0.403 / 0.593 baseline). LATE_SPIKE was the hardest type (recall 0.10). I also finished the Phase 1 mini challenge in 2 min 21 s.
+
+Doing next: Write and submit the Phase 1 report, then start Task 6 (payroll outlier detector).
+
+Blocked by: None
+
+One thing I learned: Cross-validation and pipelines prevent data leakage because imputers and scalers are fitted on training rows only, inside each fold. Anomaly detectors are never trained on labels, which are used only to measure precision and recall.
