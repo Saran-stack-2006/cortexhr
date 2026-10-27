@@ -18,3 +18,14 @@ Doing next: Write and submit the Phase 1 report, then start Task 6 (payroll outl
 Blocked by: None
 
 One thing I learned: Cross-validation and pipelines prevent data leakage because imputers and scalers are fitted on training rows only, inside each fold. Anomaly detectors are never trained on labels, which are used only to measure precision and recall.
+
+Date: 27 Oct 2026
+
+Done today: Completed Task 6. Built a payroll error detector with 9 rules (duplicates, zero or negative pay, wrong decimal, missed PF or TDS, overtime spike, role mismatch, one-off salary jump) plus an IsolationForest on 8 ratio features. I committed everything before opening the labels. Combined result: precision 0.305, recall 0.84 against the baseline 0.217 and 0.400. Rules alone gave precision 0.622. The model caught no error that the rules missed. STALE_SALARY was not caught (0 of 12).
+
+Doing next: Task 7, explaining each flag in plain words with reason codes and money at risk.
+
+Blocked by: None
+
+One thing I learned: Finance teams trust rules they can read. A rule that compares a payslip with the same person's own history caught what a model on single rows missed.
+
