@@ -29,3 +29,13 @@ Blocked by: None
 
 One thing I learned: Finance teams trust rules they can read. A rule that compares a payslip with the same person's own history caught what a model on single rows missed.
 
+Date: 28 Oct 2026
+
+Done today: Completed Task 7. Gave all 275 payroll flags a reason code, a plain sentence and money at risk, in the same 12 columns as the official sample, ranked by money at risk. Fixed a bug where ZERO_PAY rows were labelled WRONG_DECIMAL (ZERO_PAY is now 5 and WRONG_DECIMAL 15). Tested the top 20 rows with a friend and saved their feedback.
+
+Doing next: Task 8, packaging the detectors as a service other systems can call.
+
+Blocked by: None
+
+One thing I learned: A flag with no reason gets ignored. 140 of the 275 flags have no readable rule (MODEL_UNUSUAL), so their money at risk is only an upper estimate, which is a real limitation.
+
