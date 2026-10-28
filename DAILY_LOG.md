@@ -39,3 +39,13 @@ Blocked by: None
 
 One thing I learned: A flag with no reason gets ignored. 140 of the 275 flags have no readable rule (MODEL_UNUSUAL), so their money at risk is only an upper estimate, which is a real limitation.
 
+Date: 28 Oct 2026
+
+Done today: Completed Tasks 7 and 8. Task 7: gave all 275 payroll flags a reason code, a plain sentence and money at risk in the 12 columns of the official sample, ranked by money. Fixed a bug where ZERO_PAY rows were labelled WRONG_DECIMAL. Task 8: saved both detectors with joblib and built a FastAPI service with attendance and payroll endpoints and batch endpoints limited to 500 rows. Models load once at startup. 8 tests pass, including 422 checks. Tested with curl.
+
+Doing next: Task 9, the HR chatbot (language skill for the same project).
+
+Blocked by: None
+
+One thing I learned: Validation at the door matters. Pydantic rejects bad input with a clear 422, so the model never sees nonsense like more days present than scheduled.
+
