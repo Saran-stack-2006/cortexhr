@@ -2,3 +2,5 @@
 __pycache__/
 csv/anomaly_labels.csv
 csv/unlock_CX-06_payroll_anomaly_labels.csv
+.pytest_cache/
+__pycache__/

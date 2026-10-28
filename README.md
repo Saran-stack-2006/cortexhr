@@ -37,3 +37,23 @@ raw CSV data -> "Cleaner" (drop leaks, fix errors) -> imputer, scaler, one-hot e
 - The risk score is not a probability (the calibration curve sits below the perfect line)
 - The attendance detector misses LATE_SPIKE (recall 0.10), so a per-employee comparison is planned
 - Next: payroll outlier detector, reason codes, money at risk, and an API
+
+
+## Run the API
+1. cd 05_Starter\api_skeleton
+2. uvicorn app.main:app --reload
+3. Open http://127.0.0.1:8000/docs, or call it with curl:
+
+curl.exe -s http://127.0.0.1:8000/v1/health
+curl.exe -s -X POST http://127.0.0.1:8000/v1/anomaly/attendance -H "Content-Type: application/json" -d @examples/attendance.json
+curl.exe -s -X POST http://127.0.0.1:8000/v1/anomaly/payroll -H "Content-Type: application/json" -d @examples/payroll.json
+curl.exe -s -i -X POST http://127.0.0.1:8000/v1/anomaly/attendance -H "Content-Type: application/json" -d @examples/bad.json
+
+Run the tests: python -m pytest tests -v   (8 pass)
+
+Models are loaded once at startup (see models_loaded in /v1/health) and versioned, for example payroll-rules-iforest-1.0.
+Batch endpoints accept at most 500 rows per call (more returns 422), so one huge request cannot block other users.
+Limit: payroll rules that compare with a person's own history (missed PF or tax, salary jump, role mismatch, double payment) only run if the caller sends the history fields. Without them those rules stay quiet.
+Difference from the notebook: MODEL_UNUSUAL uses the typical gross if the caller sends it, otherwise the expected pay.
+
+Batch endpoint: I set a limit of 500 rows per call. A larger request would use a lot of memory and delay other callers, so for bigger jobs the caller sends several batches. Every row is validated with the same rules as a single call, and one bad row makes the whole call return 422 with the row position, so a caller does not get partly wrong results.
