@@ -49,3 +49,13 @@ Blocked by: None
 
 One thing I learned: Validation at the door matters. Pydantic rejects bad input with a clear 422, so the model never sees nonsense like more days present than scheduled.
 
+Date: 30 Oct 2026
+
+Done today: Completed Task 9. Built an intent chatbot: cleaned the text, TF-IDF (words plus character pieces) with logistic regression on 33 intents. Test accuracy is 0.826 (cross-validation on training data said 0.992, which is too optimistic because training messages share templates). Chose the confidence limit of 0.5 from training data, not the test set. FAQ questions are answered from hr_faq, questions about another person's pay are refused, and low-confidence messages get a polite "I am not sure" with the HR contact. Added POST /v1/chat to the API. 14 tests pass.
+
+Doing next: Task 10, names, dates, memory and permissions for the chatbot.
+
+Blocked by: None
+
+One thing I learned: A model can look excellent on training data and weaker on new phrasing. Most wrong answers had low confidence, so the fallback caught them, but a few were wrong and confident, which a fallback cannot catch.
+
