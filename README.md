@@ -57,3 +57,10 @@ Limit: payroll rules that compare with a person's own history (missed PF or tax,
 Difference from the notebook: MODEL_UNUSUAL uses the typical gross if the caller sends it, otherwise the expected pay.
 
 Batch endpoint: I set a limit of 500 rows per call. A larger request would use a lot of memory and delay other callers, so for bigger jobs the caller sends several batches. Every row is validated with the same rules as a single call, and one bad row makes the whole call return 422 with the row position, so a caller does not get partly wrong results.
+
+## Chatbot
+POST /v1/chat takes {"message": "...", "session_id": "...", "user_role": "EMPLOYEE"} and returns the intent and a reply.
+Model: TF-IDF (words plus character pieces) with logistic regression, 33 intents, test accuracy 0.826.
+Below a confidence of 0.5 the bot says it is not sure and gives the HR contact. Questions about another person's pay are always refused.
+Questions that need live records (leave balance, payslip) are answered with a polite "cannot reach the HR system yet" until Task 10.
+curl: curl.exe -s -X POST http://127.0.0.1:8000/v1/chat -H "Content-Type: application/json" -d "{\"message\": \"when is salary paid\", \"session_id\": \"s1\"}"

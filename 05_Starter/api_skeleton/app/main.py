@@ -3,12 +3,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import joblib
+from typing import Literal
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
 from models.reasons import attendance_reason, payroll_features, payroll_reason
+from models.chat_logic import reply as chat_reply
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
 STATE = {}          # models are loaded ONCE at startup and kept here
@@ -19,6 +21,7 @@ MAX_BATCH = 500
 async def lifespan(app):
     STATE["attendance"] = joblib.load(MODELS / "attendance_v1.joblib")
     STATE["payroll"] = joblib.load(MODELS / "payroll_v1.joblib")
+    STATE["chat"] = joblib.load(MODELS / "chat_v1.joblib")
     yield
     STATE.clear()
 
@@ -91,7 +94,9 @@ class BatchOut(BaseModel):
 
 
 class ChatIn(BaseModel):
-    message: str; session_id: str; user_role: str = "EMPLOYEE"
+    message: str = Field(min_length=1, max_length=500)
+    session_id: str = Field(min_length=1)
+    user_role: Literal["EMPLOYEE", "HR", "ADMIN"] = "EMPLOYEE"
 
 
 class ChatOut(BaseModel):
@@ -171,4 +176,4 @@ def attrition(employee_id: str):
 
 @app.post("/v1/chat", response_model=ChatOut)
 def chat(msg: ChatIn):
-    raise HTTPException(501, "CX-10: classify intent, fill slots, call the mock services")
+    return chat_reply(STATE["chat"], msg.message, msg.user_role)

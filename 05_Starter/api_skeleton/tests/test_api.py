@@ -16,7 +16,7 @@ def test_1_health_lists_both_models():
     with client() as c:
         r = c.get("/v1/health")
         assert r.status_code == 200
-        assert r.json()["models_loaded"] == ["attendance", "payroll"]
+        assert r.json()["models_loaded"] == ["attendance", "chat", "payroll"]
 
 
 def test_2_attendance_zero_presence_is_flagged():
