@@ -28,11 +28,15 @@ def test_3_nonsense_gets_polite_fallback():
         assert "not sure" in body["reply"]
 
 
-def test_4_live_data_question_does_not_invent_numbers():
+def test_4a_login_question_without_header_returns_401():
     with TestClient(app) as c:
-        body = chat(c, "what is my leave balance").json()
-        assert body["intent"] == "leave_balance"
-        assert "HR system" in body["reply"]
+        assert chat(c, "what is my leave balance").status_code == 401
+
+
+def test_4b_claiming_a_role_in_the_body_does_not_help():
+    with TestClient(app) as c:
+        r = c.post("/v1/chat", json={"message": "what is my leave balance", "session_id": "s9", "user_role": "HR"})
+        assert r.status_code == 401
 
 
 def test_5_empty_message_returns_422():

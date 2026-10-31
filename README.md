@@ -64,3 +64,12 @@ Model: TF-IDF (words plus character pieces) with logistic regression, 33 intents
 Below a confidence of 0.5 the bot says it is not sure and gives the HR contact. Questions about another person's pay are always refused.
 Questions that need live records (leave balance, payslip) are answered with a polite "cannot reach the HR system yet" until Task 10.
 curl: curl.exe -s -X POST http://127.0.0.1:8000/v1/chat -H "Content-Type: application/json" -d "{\"message\": \"when is salary paid\", \"session_id\": \"s1\"}"
+
+
+## Chatbot with memory and permissions (Task 10)
+Start the mock HR system first: cd 05_Starter\mock_services, then uvicorn mock_server:app --port 8100
+(ports 9000 and 9001 were unavailable on my machine; the address is the MOCK_URL setting, default http://127.0.0.1:8100)
+Then start the API as before. Send the user in a header; the role is looked up from the user, not taken from the message:
+curl.exe -s -X POST http://127.0.0.1:8000/v1/chat -H "X-Demo-User: EMP-0188" -H "Content-Type: application/json" -d "{\"message\": \"show my payslip\", \"session_id\": \"s1\"}"
+Run all tests (the mock must be running): python -m pytest tests -v   (34 pass)
+Limits: attrition, payroll-flag, salary-band and headcount questions return the right intent but a polite "not connected yet" reply, because the mock has no such calls.

@@ -6,11 +6,11 @@ import joblib
 from typing import Literal
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
 from models.reasons import attendance_reason, payroll_features, payroll_reason
-from models.chat_logic import reply as chat_reply
+from models.chat_dialog import handle as chat_handle
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
 STATE = {}          # models are loaded ONCE at startup and kept here
@@ -175,5 +175,6 @@ def attrition(employee_id: str):
 
 
 @app.post("/v1/chat", response_model=ChatOut)
-def chat(msg: ChatIn):
-    return chat_reply(STATE["chat"], msg.message, msg.user_role)
+def chat(msg: ChatIn, x_demo_user: str | None = Header(None)):
+    # the user comes from the header; user_role in the body is ignored, so typing "I am HR" changes nothing
+    return chat_handle(STATE["chat"], msg.message, msg.session_id, x_demo_user)
