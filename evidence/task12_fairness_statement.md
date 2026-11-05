@@ -20,3 +20,5 @@ Scores run from 0 to 1, so even the raw-text gaps were small. Masking made the g
 
 ## How to use it
 The ranking supports a human reviewer. It is not a hiring decision. It must be tested again whenever the model, the skill list or the weights change.
+
+- Vault result: across the 185 resumes, the gender groups differ by __ in my score and by __ in the human score. The college tiers differ by __ in my score and __ in the human score. The share of top-5 places for each group was __ against its share of the pool __. Different people are not twins, so these gaps are a warning, not proof.
