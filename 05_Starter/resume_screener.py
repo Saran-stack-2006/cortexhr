@@ -35,14 +35,18 @@ def anonymise(r, version):
         for part in str(r["candidate_name"]).split():
             t = re.sub(re.escape(part), " ", t, flags=re.I)
         return re.sub(r"\s+", " ", t)
-    for s in [r["email"], r["candidate_name"], r["city"], r["highest_education"]]:
+    # version 2: emails go first, so a name cut out of an email cannot leave the domain behind
+    if _text(r["email"]):
+        t = re.sub(re.escape(_text(r["email"])), " ", t, flags=re.I)
+    t = re.sub(r"[\w.+-]*@mail-demo\.example", " ", t, flags=re.I)
+    for s in [r["candidate_name"], r["city"], r["highest_education"]]:
         if _text(s):
             t = _remove(t, _text(s))
     for part in str(r["candidate_name"]).split():
         if len(part) > 1:
             t = _remove(t, part)
-    t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", " ", t)                           # any email, even glued to other text
-    t = re.sub(r"(?i)\btier\s*[-:]?\s*\d\b(\s+institutions?)?", " ", t)       # the college tier phrase only
+    t = re.sub(r"(?i)\btier\s*[-:]?\s*\d\b(\s+institutions?)?", " ", t)
+    t = t.replace("@", " ")
     return re.sub(r"\s+", " ", t)
 
 
