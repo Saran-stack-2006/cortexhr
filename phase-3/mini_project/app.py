@@ -8,10 +8,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-RISK = pd.read_csv(ROOT / "evidence" / "task14_attrition_risk_v2.csv").set_index("employee_id")
-SAL = pd.read_csv(ROOT / "csv" / "salary_training.csv")
-PAY = joblib.load(ROOT / "05_Starter" / "api_skeleton" / "models" / "paybands_v1.joblib")
+HERE = Path(__file__).resolve().parent
+P3 = HERE.parent
+RISK = pd.read_csv(P3 / "evidence" / "task14_attrition_risk_v2.csv").set_index("employee_id")
+SAL = pd.read_csv(P3.parent / "phase-1" / "csv" / "salary_training.csv")
+PAY = joblib.load(P3 / "models" / "paybands_v1.joblib")
 ROLES = sorted(SAL.role_id.unique())
 BANNER = "**Needs human review.** A support signal for HR, never a decision."
 

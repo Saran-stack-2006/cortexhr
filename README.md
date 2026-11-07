@@ -1,3 +1,26 @@
+# CortexHR: HR attrition, anomaly, chatbot, resume and pay models (AI/ML Developers track)
+
+## Repository layout
+- phase-1/  Data audit, feature pipeline, attrition baselines, evaluation, attendance anomaly detector. Holds the shared helpers (05_Starter/cortexhr_helpers.py, features.py) and the data (csv/).
+- phase-2/  Payroll error detector, reason codes and money at risk, anomaly API (FastAPI), HR chatbot with a mock HR service (05_Starter/api_skeleton, mock_services).
+- phase-3/  Resume ranking, fairness audit, attrition model v2, risk report with SHAP reasons, pay-band recommender, and a small demo app (mini_project).
+- phase-4/  To be added after completion.
+Each phase folder has its notebooks (05_Starter/notebooks), evidence (screenshots and tables) and reports (the phase PDF).
+
+## How the phases connect
+Phase 1 builds the data, the helpers and the leak-free feature pipeline. Phase 2 reuses them for anomaly detection and the chatbot, and serves the models through one API. Phase 3 reuses the pipeline for attrition v2 and applies fairness checks to the resume screener and the pay model. Later phases import the helpers from phase-1/05_Starter, so notebooks outside Phase 1 add that folder to their path in the first cell.
+
+## Reports
+phase-1/reports/AIML_Saran_Phase1_Report.pdf, phase-2/reports/AIML_Saran_Phase2_Report.pdf, phase-3/reports/AIML_Saran_Phase3_Report.pdf
+
+## Run it
+1. python -m venv .venv, then .venv\Scripts\activate
+2. pip install -r phase-1\05_Starter\requirements.txt
+3. Notebooks: open them in VS Code and click Run All.
+4. API: cd phase-2\05_Starter\mock_services, uvicorn mock_server:app --port 8100; then cd ..\api_skeleton, uvicorn app.main:app --reload; tests: python -m pytest tests -v
+5. Demo app: python phase-3\mini_project\app.py
+
+Notes: all data is fictional. Answer-key files from the validation vault are not committed. No passwords or keys are used.
 # CortexHR: HR attrition and anomaly models
 
 CortexHR is a set of machine learning tools for HR at Zenith Nova Technologies (part of Aura Workforce, fictional data). It audits HR data for leakage, predicts which employees may leave in the next 12 months, and flags unusual attendance. Scores support human decisions and never replace them.

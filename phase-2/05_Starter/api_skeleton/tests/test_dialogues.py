@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-CSV = Path(__file__).resolve().parents[3] / "csv" / "chatbot_dialogues.csv"
+CSV = Path(__file__).resolve().parents[4] / "phase-1" / "csv" / "chatbot_dialogues.csv"
 USERS = {"employee": "EMP-0188", "hr": "EMP-0011", "admin": "EMP-0099"}
 dlg = pd.read_csv(CSV)
 
