@@ -59,7 +59,7 @@ Blocked by: None
 
 One thing I learned: A model can look excellent on training data and weaker on new phrasing. Most wrong answers had low confidence, so the fallback caught them, but a few were wrong and confident, which a fallback cannot catch.
 
-Date: 4 Nov 2026,5 Nov 2026
+Date: 4 to 5 Nov 2026
 
 Done today: Completed Tasks 11, 12 and 13. Task 11: built a resume ranker (skills, text similarity and capped experience) with top-5 precision 0.94 against human shortlists, and explained 5 misranks. Task 12: tested it with 25 twin resume pairs. Masking the name, email and college tier made the gap exactly 0 in all 25 pairs and ranking quality did not change. Task 13: built a LightGBM attrition model v2. The nested score is 0.716 against 0.706 for my baseline, which is within the noise, but the top 10% is better (precision 0.382 against 0.307) and the probabilities are better calibrated. Saved as attrition-v2.
 
@@ -68,4 +68,14 @@ Doing next: Task 14, explaining each attrition prediction.
 Blocked by: None
 
 One thing I learned: A small gain needs a second look. The best score in my tuning log (0.736) was optimistic, and the honest nested score was 0.716.
+
+Date: 6 Nov 2026
+
+Done today: Completed Tasks 14 and 15 and wrote the Phase 3 report. Task 14: scored all 430 employees with the attrition v2 model and gave each one a risk band and 3 plain-English reasons using SHAP. I read 10 rows aloud and fixed 6 wording problems, for example "Lower attendance (96%)" contradicted itself. Every row says it needs human review. Task 15: built a pay-band recommender that gives a range, not one number. The linear model has MAE 54,008 against 115,413 for the average-by-role baseline, and 80% of real offers fall inside the range. Like with like, past offers to women were 1.4% lower than to men, and my model's recommendations differed by only 0.05%, because it uses neither gender nor career gap. Pushed all code, notebooks and evidence to GitHub.
+
+Doing next: Phase 4, workforce forecasting and putting the models behind one API.
+
+Blocked by: None
+
+One thing I learned: History carries gaps. Offers to women were lower in the data, and a model that matched the history would repeat it, so I tested the gap and left out the inputs that act as stand-ins for gender.
 
