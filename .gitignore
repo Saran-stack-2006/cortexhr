@@ -7,3 +7,4 @@ __pycache__/
 .env
 csv/unlock_CX-12*
 csv/unlock_CX-15*
+.env
