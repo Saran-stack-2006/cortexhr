@@ -73,3 +73,9 @@ Then start the API as before. Send the user in a header; the role is looked up f
 curl.exe -s -X POST http://127.0.0.1:8000/v1/chat -H "X-Demo-User: EMP-0188" -H "Content-Type: application/json" -d "{\"message\": \"show my payslip\", \"session_id\": \"s1\"}"
 Run all tests (the mock must be running): python -m pytest tests -v   (34 pass)
 Limits: attrition, payroll-flag, salary-band and headcount questions return the right intent but a polite "not connected yet" reply, because the mock has no such calls.
+
+## HR Desk Lite (mini project)
+A small local app that shows an attrition risk lookup (from the Task 14 report) and a pay-band range (from paybands-v1).
+Run: python 05_Starter\mini_project\app.py, then open http://127.0.0.1:7860
+Limits: fictional data, runs only on this computer (never use share=True with employee data), and every answer says it needs human review.
+The pay range uses the role's latest pay band and the latest market index in the training data, and does not use gender or career gap.
