@@ -79,3 +79,13 @@ Blocked by: None
 
 One thing I learned: History carries gaps. Offers to women were lower in the data, and a model that matched the history would repeat it, so I tested the gap and left out the inputs that act as stand-ins for gender.
 
+Date: 16 Nov 2026
+
+Done today: Completed Task 16. Built a 6-month forecast of headcount and exits with an 80% range, for the company total and 10 departments. The model is a statsmodels SARIMAX with yearly seasonality and event columns (the COVID hiring freeze, hiring drives, appraisal cycle). I compared it with a same-month-last-year baseline by hiding the last 6 months: on company headcount the model's average error was 3.1 against 10.7. Over four 6-month windows it beat the baseline in 11 of 12 series. The 80% range held only 61% of actual values, so my range is too narrow, and I wrote that down instead of hiding it. The output has the same columns as the sample forecast file.
+
+Doing next: Task 17, putting all the models behind one live API.
+
+Blocked by: None
+
+One thing I learned: a forecast range can look reassuring and still be wrong. I only found that mine was too narrow because I counted how often the real values fell inside it.
+
