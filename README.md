@@ -102,3 +102,48 @@ A small local app that shows an attrition risk lookup (from the Task 14 report) 
 Run: python 05_Starter\mini_project\app.py, then open http://127.0.0.1:7860
 Limits: fictional data, runs only on this computer (never use share=True with employee data), and every answer says it needs human review.
 The pay range uses the role's latest pay band and the latest market index in the training data, and does not use gender or career gap.
+
+## Live API (Task 17)
+Live address: https://cortexhr-sfbz.onrender.com  (docs at /docs, demo page at /)
+Endpoints (all under /v1): health; attrition/risk/{employee_id}; anomaly/attendance and anomaly/payroll (plus /batch); chat; resume/rank; payband and payband/roles; forecast.
+Key: the endpoints that touch employee or candidate data need an X-API-Key header. The key is the environment variable CORTEX_API_KEY on the host and is not in the repository. Health, pay band and forecast are public.
+Hosting: Render (free plan, 512 MB, 0.1 CPU, sleeps after 15 minutes). Reason: ### Hosting Decision – Render Free
+
+I selected Render Free for deploying the CortexHR application because it is an academic demonstration project that uses fictional HR data.
+
+The plan provides 512 MB RAM, 0.1 CPU and 500 build minutes per month in the free workspace, with no monthly hosting charge.
+
+The main limitations are automatic sleeping after 15 minutes of inactivity and limited computing resources. Since this project is intended for demonstration and evaluation, these limitations are acceptable.
+
+I will monitor memory usage and API performance after deployment. If the application exceeds the available resources, I will consider upgrading to a suitable paid plan.
+Smoke test: set CORTEX_API_KEY, then python phase-4/release/smoke_test.py https://cortexhr-sfbz.onrender.com
+Limits: the first call after a sleep takes about a minute; the forecast is served from the saved CSV (re-run the Task 16 notebook to refresh it); chat sessions are kept in memory and are lost on a restart.
+
+What breaks first under 100 simultaneous callers? My guess was:CPU capacity would become the bottleneck first, causing response times to increase under 100 simultaneous callers. The test showed that nothing failed: all 100 calls returned 200. What changed was speed. On my laptop the 100 calls finished in 1.0 s (median 0.58 s). On the live free instance they finished in 5.2 s, and the median (5.15 s) was almost the same as the slowest (5.24 s), so every call waited in one queue and was answered at about the same time. The limit is CPU (the free plan gives 0.1 CPU), not memory (about 150 MB used of 512 MB). I tested only the cheap pay-band endpoint. Attrition scoring took 1.3 s for one call, so 100 simultaneous calls to it would queue far longer. Chat sessions are kept in memory and are lost when the service restarts or sleeps.
+## Hosting
+Hosting: Render, free plan (512 MB RAM, 0.1 CPU, sleeps after 15 idle minutes).
+Why: the whole service used about 150 MB (Task Manager; Render metrics: 150 MB), so it fits in 512 MB. It deploys straight from the GitHub repository, needs no disk, and costs nothing for a demo on fictional data. All 13 smoke checks pass on the live address.
+What it costs me: the first call after a sleep takes about a minute, and 100 simultaneous calls took 5.2 s against 1.0 s on my laptop, so CPU is the limit.
+If real users depended on it: I would move to the Starter plan (about $7 a month, check the price on the day). It removes the sleep and gives 0.5 CPU, which should cut the queueing. It has the same 512 MB, so it would not help if memory were the problem. It is not a cure for 100 simultaneous heavy calls either.   what i fill
+
+## Live API (Task 17)
+## Live URL:  https://cortexhr-sfbz.onrender.com
+### Hosting decision
+Hosting: Render Free Plan (512 MB RAM, 0.1 CPU, sleeps after 15 minutes of inactivity).
+Why: The service uses approximately 150 MB of memory, fitting within the 512 MB limit. Render deploys directly from GitHub, requires no persistent disk for this demo, and costs nothing.
+All 13 smoke checks pass on the live address.
+### Performance and limitations
+Under 100 simultaneous callers, all 100 requests returned HTTP 200.
+- Laptop: 1.0 second total, median 0.58 seconds.
+- Live Render: 5.2 seconds total, median 5.15 seconds.
+- Main bottleneck: CPU capacity (0.1 CPU), not memory.
+- The first request after sleeping takes approximately one minute.
+- Heavy endpoints such as attrition scoring may take longer under concurrency.
+- Chat sessions are stored in memory and are lost when the service restarts or sleeps.
+For real users, I would consider the Render Starter plan (approximately $7/month; verify current pricing). Its 0.5 CPU and removal of sleep should improve response times, but it does not eliminate the limits of concurrent heavy requests.
+### Smoke test
+Run from the project root:
+### bash
+python phase-4/release/smoke_test.py https://cortexhr-sfbz.onrender.com
+
+List all deployed "/v1/health" and model endpoints here, using their exact paths and HTTP methods.
