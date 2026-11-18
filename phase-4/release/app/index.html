@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CortexHR</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:640px;margin:1.2rem auto;padding:0 1rem;line-height:1.45}
+ .box{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}
+ label{display:block;margin:.6rem 0 .2rem} input,select,button{font-size:1rem;padding:.5rem;width:100%;box-sizing:border-box}
+ button{margin-top:.8rem;cursor:pointer} pre{white-space:pre-wrap;background:#f4f4f4;padding:.6rem;border-radius:6px}
+ .ok{color:#0a7d2c}.bad{color:#b00020}
+</style></head><body>
+<h1>CortexHR</h1>
+<p>Fictional data from Zenith Nova Technologies. Every answer is a support signal for a person, never a decision.</p>
+
+<div class="box"><h2>Try the pay-band recommender</h2>
+ <label for="role">Role</label><select id="role"></select>
+ <label for="years">Years of experience</label><input id="years" type="number" min="0" max="45" step="0.5" value="3">
+ <button onclick="recommend()">Recommend a range</button>
+ <pre id="out">The range appears here.</pre></div>
+
+<div class="box"><h2>Smoke test</h2>
+ <p>Public checks run without a key. For the checks on employee and candidate data, type the API key. It stays in this page and is sent only to this server.</p>
+ <label for="key">API key (optional)</label><input id="key" type="password" autocomplete="off">
+ <button onclick="smoke()">Run smoke test</button>
+ <pre id="smoke">Results appear here.</pre></div>
+
+<p><a href="/docs">API documentation</a></p>
+<script>
+const $ = id => document.getElementById(id);
+async function call(method, url, body, headers) {
+  const r = await fetch(url, {method, headers: Object.assign({"Content-Type": "application/json"}, headers || {}),
+                              body: body ? JSON.stringify(body) : undefined});
+  let data = null; try { data = await r.json(); } catch (e) {}
+  return {status: r.status, data};
+}
+async function loadRoles() {
+  const r = await call("GET", "/v1/payband/roles");
+  $("role").innerHTML = ((r.data && r.data.roles) || []).map(x => `<option>${x}</option>`).join("");
+}
+async function recommend() {
+  $("out").textContent = "Working...";
+  const r = await call("POST", "/v1/payband", {role_id: $("role").value, prior_experience_years: parseFloat($("years").value)});
+  if (r.status !== 200) { $("out").textContent = "Error " + r.status + ": " + JSON.stringify(r.data); return; }
+  const d = r.data, f = n => Math.round(n).toLocaleString("en-IN");
+  $("out").textContent = `${d.role_id} (level ${d.job_level})\nRecommended range: ${f(d.low)} to ${f(d.high)} ${d.currency}\nMiddle: ${f(d.mid)}\n\n${d.note}`;
+}
+async function smoke() {
+  const key = $("key").value.trim(), H = key ? {"X-API-Key": key} : {};
+  const payroll = {payroll_item_id: "PI-TEST-1", employee_id: "EMP-0001", job_level: 3, monthly_fixed_gross: 177578,
+                   payable_days: 30, gross_pay: 1775780, total_deductions: 205453, net_pay: 1570327};
+  const checks = [
+    ["health", () => call("GET", "/v1/health"), r => r.status === 200 && r.data.status === "ok" && r.data.models_loaded.length === 7],
+    ["pay band", () => call("POST", "/v1/payband", {role_id: "R003", prior_experience_years: 4}), r => r.status === 200 && r.data.low < r.data.mid && r.data.mid < r.data.high],
+    ["forecast", () => call("GET", "/v1/forecast"), r => r.status === 200 && r.data.count === 6],
+    ["attrition risk", () => call("GET", "/v1/attrition/risk/EMP-0011", null, H), r => r.status === 200 && r.data.risk_score_12m >= 0 && r.data.risk_score_12m <= 1],
+    ["payroll anomaly", () => call("POST", "/v1/anomaly/payroll", payroll, H), r => r.status === 200 && r.data.reason_code === "WRONG_DECIMAL"],
+    ["attendance anomaly", () => call("POST", "/v1/anomaly/attendance", {employee_id: "EMP-0001", scheduled_days: 21, present_days: 0, avg_hours_worked: 0}, H), r => r.status === 200 && r.data.reason_code === "NO_ATTENDANCE"],
+    ["chat", () => call("POST", "/v1/chat", {message: "what is my leave balance", session_id: "smoke"}, Object.assign({"X-Demo-User": "EMP-0188"}, H)), r => r.status === 200 && r.data.intent === "leave_balance" && r.data.reply.includes("casual leave")],
+    ["resume rank", () => call("POST", "/v1/resume/rank", {job_id: "J01", top_n: 3}, H), r => r.status === 200 && r.data.results.length === 3],
+  ];
+  let lines = [], failed = 0;
+  $("smoke").textContent = "Running (the first call can take a minute if the service was asleep)...";
+  for (const [name, run, ok] of checks) {
+    const t = performance.now();
+    let good = false, status = "error";
+    try { const r = await run(); status = r.status; good = ok(r); } catch (e) {}
+    if (!good) failed++;
+    lines.push(`${good ? "PASS" : "FAIL"}  ${name.padEnd(20)} ${status}  ${Math.round(performance.now() - t)} ms`);
+  }
+  lines.push("", failed === 0 ? "All checks passed." : failed + " check(s) failed. A 401 means the key is missing or wrong.");
+  $("smoke").textContent = lines.join("\n");
+}
+loadRoles();
+</script></body></html>
