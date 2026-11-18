@@ -89,3 +89,13 @@ Blocked by: None
 
 One thing I learned: a forecast range can look reassuring and still be wrong. I only found that mine was too narrow because I counted how often the real values fell inside it.
 
+Date: 18 Nov 2026
+
+Done today: Completed Task 17. Put the attrition, anomaly, chatbot, resume, pay-band and forecast models behind one versioned API and deployed it from my GitHub repository to Render at https://cortexhr-sfbz.onrender.com. All 7 models load once at startup, and the API key comes from an environment variable, not from a file. The smoke test passes 13 of 13 checks on my laptop and on the live address, and the demo page passed from my phone. A test with 100 callers at once finished in 1.0 s on my laptop and 5.2 s on the free live instance, with no errors. The limit is CPU, not memory. Wrote down the hosting choice and why.
+
+Doing next: Task 18, a monitor for data drift and fairness.
+
+Blocked by: None
+
+One thing I learned: going live shows things a laptop hides. The service ran fine on my machine and was about five times slower on the free host, and a key I typed into a command was visible in a screenshot, so I treated it as leaked and replaced it.
+

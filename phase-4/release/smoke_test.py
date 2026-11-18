@@ -53,6 +53,7 @@ check("pay band: low < mid < high", "POST", "/v1/payband", lambda d: d["low"] < 
       json={"role_id": "R003", "prior_experience_years": 4})
 check("forecast: 6 months", "GET", "/v1/forecast", lambda d: d["count"] == 6)
 check("forecast: unknown department gives 404", "GET", "/v1/forecast?department_id=D99", expect=404)
+check("monitoring: latest status", "GET", "/v1/monitoring", lambda d: d["overall"] in ("OK", "WATCH", "ALERT") and "generated_at" in d)
 
 print(f"\n{sum(bool(r) for r in results)} of {len(results)} checks passed")
 sys.exit(0 if all(results) else 1)

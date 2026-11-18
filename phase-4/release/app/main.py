@@ -1,5 +1,6 @@
 """CortexHR unified API (v1). Run from the release folder:  uvicorn app.main:app   then open /docs
 Secrets: the API key comes from the environment variable CORTEX_API_KEY and is never written in a file."""
+import json
 import hmac
 import logging
 import os
@@ -353,3 +354,11 @@ def forecast(metric: Literal["headcount_end", "attrition_rate_monthly_pct"] = "h
         raise HTTPException(404, "No forecast for that metric and department (departments: ALL, D01 to D10; "
                                  "the attrition rate exists for ALL only)")
     return ForecastOut(count=len(f), rows=f.to_dict("records"))
+
+@app.get("/v1/monitoring")
+def monitoring():
+    """Latest drift and fairness report, written by the scheduled monitor. Aggregates only, no personal data."""
+    p = DATA / "monitoring_latest.json"
+    if not p.exists():
+        raise HTTPException(404, "No monitoring report yet. The scheduled job has not run")
+    return json.loads(p.read_text(encoding="utf-8"))

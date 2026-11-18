@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-11-18 16:43 UTC",
+  "overall": "ALERT",
+  "drift": {
+    "status": "ALERT",
+    "reference": "attrition_dataset (2383 rows)",
+    "current": "attrition_scoring_2026 (430 rows)",
+    "features": [
+      {
+        "feature": "last_engagement_score",
+        "psi": 0.0669,
+        "status": "OK",
+        "reference_mean": 3.443,
+        "current_mean": 3.521,
+        "reference_missing": 0.222,
+        "current_missing": 0.17
+      },
+      {
+        "feature": "manager_changes_12m",
+        "psi": 0.0114,
+        "status": "OK",
+        "reference_mean": 0.311,
+        "current_mean": 0.34,
+        "reference_missing": 0.0,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "months_since_last_raise",
+        "psi": 2.7942,
+        "status": "ALERT",
+        "reference_mean": 11.003,
+        "current_mean": 5.012,
+        "reference_missing": 0.0,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "wfh_share_3m",
+        "psi": 0.1062,
+        "status": "WATCH",
+        "reference_mean": 0.378,
+        "current_mean": 0.385,
+        "reference_missing": 0.0,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "comp_ratio",
+        "psi": 0.1035,
+        "status": "WATCH",
+        "reference_mean": 1.033,
+        "current_mean": 1.008,
+        "reference_missing": 0.0,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "tenure_months",
+        "psi": 0.2088,
+        "status": "WATCH",
+        "reference_mean": 37.753,
+        "current_mean": 42.977,
+        "reference_missing": 0.0,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "commute_distance_km",
+        "psi": 0.1426,
+        "status": "WATCH",
+        "reference_mean": 12.418,
+        "current_mean": 11.77,
+        "reference_missing": 0.023,
+        "current_missing": 0.0
+      },
+      {
+        "feature": "last_performance_rating",
+        "psi": 0.2044,
+        "status": "WATCH",
+        "reference_mean": 3.32,
+        "current_mean": 3.423,
+        "reference_missing": 0.076,
+        "current_missing": 0.226
+      }
+    ]
+  },
+  "fairness": {
+    "twin_resumes": {
+      "status": "OK",
+      "pairs": 25,
+      "comparisons": 250,
+      "mean_abs_gap": 0.0,
+      "max_abs_gap": 0.0,
+      "pairs_with_any_gap": 0,
+      "masked_text_identical": 25
+    },
+    "pay_band": {
+      "status": "OK",
+      "hires": 2934,
+      "women": 1222,
+      "men": 1652,
+      "with_career_gap": 385,
+      "model_gap_largest": 0.00083,
+      "model": {
+        "women_minus_men": -0.00083,
+        "career_gap_minus_none": -0.00042
+      },
+      "history_actual_offers": {
+        "women_minus_men": -0.01382,
+        "career_gap_minus_none": -0.02388
+      },
+      "note": "model uses neither gender nor career gap; history_actual_offers shows the gap already in past offers"
+    }
+  },
+  "thresholds": {
+    "psi": [
+      0.1,
+      0.25
+    ],
+    "twin_gap": [
+      0.005,
+      0.02
+    ],
+    "pay_gap": [
+      0.005,
+      0.015
+    ]
+  },
+  "models": {
+    "attrition": "attrition-v2",
+    "pay_band": "paybands-v1",
+    "resume_screener": "resume-screener-v2"
+  }
+}
