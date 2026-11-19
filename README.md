@@ -172,3 +172,22 @@ Conclusion: Missing performance ratings are strongly concentrated among recent j
 
 ## Console (Task 19)#
 Which tab would a real HR manager use first? The Attrition risk tab, because the manager's first question is "who should I talk to?". It is the first tab, the page title says "Start with the Attrition risk tab", and the example ids are shown. The Forecast tab is the second choice, for planning. In the stranger test, I found it without help.
+
+**Architecture**
+
+``mermaid
+flowchart LR
+    DATA["Fictional HR data (CSV)"] --> AUDIT["Phase 1: audit and leak-free feature pipeline"]
+    AUDIT --> ATT["Attrition v2 (LightGBM)"]
+    AUDIT --> ANOM["Attendance and payroll detectors"]
+    DATA --> CHAT["Chatbot (TF-IDF and dialogue logic)"]
+    DATA --> RES["Resume screener"]
+    DATA --> PAY["Pay-band recommender"]
+    DATA --> FC["Headcount forecast"]
+    ATT & ANOM & CHAT & RES & PAY & FC --> API["One live API on Render (/v1, API key)"]
+    MOCK["Mock HR system (inside the API)"] --> API
+    API --> CON["Insights Console (Gradio)"]
+    API --> MON["Monitor: drift and fairness (GitHub Actions, daily)"]
+    MON -->|"report JSON"| API
+    CON --> HR["HR person reviews every output"]
+``
