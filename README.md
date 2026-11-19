@@ -169,3 +169,6 @@ I investigated whether missing ratings are related to employee tenure using "ten
 - Older employees with missing ratings: 0 (0%)
 
 Conclusion: Missing performance ratings are strongly concentrated among recent joiners. This suggests that employees who joined within the last year may not yet have received a formal performance review. This is a likely explanation for the increased missing values and contributes to the "last_performance_rating" PSI WATCH (0.204). Further validation with HR review-cycle records is needed to confirm the reason.
+
+## Console (Task 19)#
+Which tab would a real HR manager use first? The Attrition risk tab, because the manager's first question is "who should I talk to?". It is the first tab, the page title says "Start with the Attrition risk tab", and the example ids are shown. The Forecast tab is the second choice, for planning. In the stranger test, I found it without help.
