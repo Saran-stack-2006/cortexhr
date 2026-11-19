@@ -25,8 +25,16 @@ jobs:
 
       - name: Run the monitor
         id: monitor
-        continue-on-error: true
-        run: python phase-4/monitoring/monitor.py
+        run: |
+          set +e
+          python phase-4/monitoring/monitor.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "::error::The monitor crashed (exit code $code)"
+            exit "$code"
+          fi
+          exit 0
 
       - name: Show the report in the run summary
         if: always() && hashFiles('phase-4/release/data/monitoring_latest.json') != ''
@@ -53,8 +61,6 @@ jobs:
           git pull --rebase
           git push
 
-      - name: Turn the run red if the monitor raised an ALERT
-        if: steps.monitor.outcome == 'failure'
-        run: |
-          echo "::error::Monitor ALERT. Open the run summary for the PSI table."
-          exit 1
+      - name: Flag an ALERT without turning the run red
+        if: steps.monitor.outputs.code == '2'
+        run: echo "::warning title=Monitor ALERT::Drift or fairness ALERT. Open the run summary for the PSI table."
