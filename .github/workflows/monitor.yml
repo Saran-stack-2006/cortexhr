@@ -2,7 +2,7 @@ name: CortexHR monitor
 
 on:
   schedule:
-    - cron: "30 2 * * *"      # every day at 02:30 UTC
+    - cron: "30 2 * * *"      # every day at 02:30 UTC (08:00 in India)
   workflow_dispatch:           # lets me run it by hand from the Actions tab
 
 permissions:
@@ -28,14 +28,33 @@ jobs:
         continue-on-error: true
         run: python phase-4/monitoring/monitor.py
 
+      - name: Show the report in the run summary
+        if: always() && hashFiles('phase-4/release/data/monitoring_latest.json') != ''
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("phase-4/release/data/monitoring_latest.json"))
+          print(f"## CortexHR monitor: {r['overall']} ({r['generated_at']})\n")
+          print("| feature | PSI | status |\n|---|---|---|")
+          for x in r["drift"]["features"]:
+              print(f"| {x['feature']} | {x['psi']} | {x['status']} |")
+          t = r["fairness"]["twin_resumes"]
+          p = r["fairness"]["pay_band"]
+          print(f"\nTwin resumes: {t['status']} (largest gap {t['max_abs_gap']})  ")
+          print(f"Pay gap: {p['status']}")
+          EOF
+
       - name: Save the latest report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add phase-4/release/data/monitoring_latest.json
           git diff --cached --quiet || git commit -m "Monitoring report $(date -u +%Y-%m-%d)"
+          git pull --rebase
           git push
 
-      - name: Fail the run if the monitor raised an ALERT
+      - name: Turn the run red if the monitor raised an ALERT
         if: steps.monitor.outcome == 'failure'
-        run: exit 1
+        run: |
+          echo "::error::Monitor ALERT. Open the run summary for the PSI table."
+          exit 1
