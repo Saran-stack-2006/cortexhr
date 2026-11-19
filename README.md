@@ -147,3 +147,25 @@ Run from the project root:
 python phase-4/release/smoke_test.py https://cortexhr-sfbz.onrender.com
 
 List all deployed "/v1/health" and model endpoints here, using their exact paths and HTTP methods.
+
+## Monitoring (Task 18)
+First run (18 Nov 2026): 1 ALERT, 5 WATCH, 2 OK. The ALERT is months_since_last_raise (PSI 2.79; mean 11.0 to 5.0). Tenure's WATCH (PSI 0.21) is expected, since a year passed. Twin gap 0.0 (25 of 25 pairs) and the model's pay gap 0.08% are OK.
+
+Investigation: against the real snapshot only, the PSI for months_since_last_raise is 0.011. Of the 333 employees in both files, 329 show a raise in raises_received and 0 show months falling with no raise recorded. The average 2026 risk score is 0.115 against 0.146 in training. Conclusion: a reference problem.
+
+Why the run is red: the workflow fails when the monitor reports an ALERT, so GitHub emails me. A red scheduled run means "look at the report", not "the job crashed".
+
+Limits: PSI shows that a distribution changed, not why. The reference mixes 383 real rows with 2,000 synthetic ones, and I looked at the real-only reference only after seeing the ALERT.
+
+**New finding – Performance Rating Missing Values**
+
+The last_performance_rating missing rate increased from 7.6% in the reference data to 22.56% in the current 2026 dataset (430 employees).
+
+I investigated whether missing ratings are related to employee tenure using "tenure_months".
+
+- Employees who joined within the last 12 months: 100
+- Recent joiners with missing ratings: 97 (97%)
+- Employees with more than 12 months of tenure: 330
+- Older employees with missing ratings: 0 (0%)
+
+Conclusion: Missing performance ratings are strongly concentrated among recent joiners. This suggests that employees who joined within the last year may not yet have received a formal performance review. This is a likely explanation for the increased missing values and contributes to the "last_performance_rating" PSI WATCH (0.204). Further validation with HR review-cycle records is needed to confirm the reason.
