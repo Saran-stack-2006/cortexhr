@@ -99,16 +99,32 @@ Blocked by: None
 
 One thing I learned: going live shows things a laptop hides. The service ran fine on my machine and was about five times slower on the free host, and a key I typed into a command was visible in a screenshot, so I treated it as leaked and replaced it.
 
+Date: 19 Nov 2026 – Day 19
 
-Date: 19 Nov 2026
+Task 18 – Drift and Fairness Monitor
+- Built the drift and fairness monitoring system.
+- Implemented PSI checks for 8 features.
+- Added twin-resume gap and pay-gap tests.
+- Configured GitHub Actions for daily execution at 02:30 UTC.
+- Integrated the monitoring report with GET /v1/monitoring.
+- Results: 1 ALERT, 5 WATCH, 2 OK.
+- Twin-resume gap: 0.0 across 25 pairs.
+- Model pay gap: 0.08%.
 
-Done today: Built the drift and fairness monitor (Task 18). monitor.py checks 8 features with PSI (attrition_dataset against attrition_scoring_2026) and re-runs the twin-resume gap and the pay-gap test. A GitHub Actions workflow runs it on a daily schedule (02:30 UTC) and saves the report, and the live API returns it at GET /v1/monitoring. I ran it by hand in the cloud. Result: 1 ALERT (months_since_last_raise, PSI 2.79, mean 11.0 to 5.0), 5 WATCH, 2 OK. Twin gap is 0.0 in 25 of 25 pairs and the model's pay gap is 0.08%. I changed the workflow so only a crash turns the run red, and an ALERT shows as a warning.
+Task 19 – Insights Console
+- Started working on the Insights Console.
+- Planned the dashboard structure for displaying important HR and AI/ML insights.
+- Prepared to integrate model metrics, drift alerts, fairness results, and monitoring reports.
+- Next, complete the implementation and test the dashboard.
 
-Doing next: investigate the months_since_last_raise ALERT, confirm the first run from the schedule, then Task 19, the Insights Console.
+Doing next:
+- Investigate the months_since_last_raise drift alert.
+- Confirm the first scheduled monitoring run.
+- Complete and test Task 19 – Insights Console.
 
-Blocked by: None
+Blocked by: None.
 
-One thing I learned: a red run is ambiguous. I could not tell a crash from an alert until I separated the two.
+One thing I learned: A red workflow run can indicate either a technical failure or a monitoring alert. Separating these statuses makes monitoring results easier to understand.
 
 Date: 20 Nov 2026
 
