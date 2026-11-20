@@ -100,4 +100,25 @@ Blocked by: None
 One thing I learned: going live shows things a laptop hides. The service ran fine on my machine and was about five times slower on the free host, and a key I typed into a command was visible in a screenshot, so I treated it as leaked and replaced it.
 
 
+Date: 19 Nov 2026
+
+Done today: Built the drift and fairness monitor (Task 18). monitor.py checks 8 features with PSI (attrition_dataset against attrition_scoring_2026) and re-runs the twin-resume gap and the pay-gap test. A GitHub Actions workflow runs it on a daily schedule (02:30 UTC) and saves the report, and the live API returns it at GET /v1/monitoring. I ran it by hand in the cloud. Result: 1 ALERT (months_since_last_raise, PSI 2.79, mean 11.0 to 5.0), 5 WATCH, 2 OK. Twin gap is 0.0 in 25 of 25 pairs and the model's pay gap is 0.08%. I changed the workflow so only a crash turns the run red, and an ALERT shows as a warning.
+
+Doing next: investigate the months_since_last_raise ALERT, confirm the first run from the schedule, then Task 19, the Insights Console.
+
+Blocked by: None
+
+One thing I learned: a red run is ambiguous. I could not tell a crash from an alert until I separated the two.
+
+Date: 20 Nov 2026
+
+Done today: Completed Task 20. Wrote a model card for each of the 7 models (purpose, data, method, metrics, fairness, limits), drew the architecture diagram, and wrote a final audit script that checks the claims in the model cards against the live service. Wrote RELEASE_NOTES.md and tagged v1.0.0. Started the final challenge on its own branch: a fairness check of the attrition scores by gender and age band. Wrote the Phase 4 report, the consolidated report and recorded the demo video.
+
+Doing next: finish the final challenge, submit the reports and the Google Form.
+
+Blocked by: None
+
+One thing I learned: writing the limits first made the model cards more honest than my notebooks. The attrition model's gain was within the noise, and I would not release it until the drift ALERT is explained.
+
+
 

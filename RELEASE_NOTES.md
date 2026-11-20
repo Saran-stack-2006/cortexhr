@@ -24,3 +24,8 @@
 
 ## Version
 v1.0.0, tagged on the final commit. Each model has its own version (see the model cards).
+
+
+**My suggestion**
+
+Which model would I not release? As the manager I would not release the attrition v2 scores for use until the months_since_last_raise drift ALERT is explained. Its third-biggest driver changed (mean 11.0 to 5.0 months, PSI 2.79), so this year's scores are not comparable with the ones I tested, and the gain over the simple model was within the noise. A score about people carries more risk than a wrong payslip flag. I would release the payroll rules without the IsolationForest part, which caught nothing the rules missed.

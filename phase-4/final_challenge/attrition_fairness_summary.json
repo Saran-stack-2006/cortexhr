@@ -1,0 +1,38 @@
+{
+  "as_released": {
+    "overall": {
+      "n": 2383,
+      "AUC": 0.7212938779995098,
+      "PR_AUC": 0.33109168469226086,
+      "precision_top10": 0.3807531380753138,
+      "recall_top10": 0.2607449856733524
+    },
+    "primary": {
+      "ALERT": 1,
+      "WATCH": 1,
+      "UNCLEAR": 4,
+      "OK": 4,
+      "NO DATA": 0,
+      "largest_primary_gap_pp": 28.4
+    }
+  },
+  "without_experience": {
+    "overall": {
+      "n": 2383,
+      "AUC": 0.7212037201387304,
+      "PR_AUC": 0.3307292788623186,
+      "precision_top10": 0.39330543933054396,
+      "recall_top10": 0.2693409742120344
+    },
+    "primary": {
+      "ALERT": 1,
+      "WATCH": 1,
+      "UNCLEAR": 5,
+      "OK": 3,
+      "NO DATA": 0,
+      "largest_primary_gap_pp": 28.9
+    }
+  },
+  "auc_cost": 0.0001,
+  "decision_rule_says_drop": false
+}

@@ -1,0 +1,97 @@
+Rows: 2383 | leaver rate 0.146 | with gender and age recorded: 2383
+Gender counts: {'Male': 1311, 'Female': 1011, 'Other': 61}
+Age band counts: {'25-34': 1468, '35-44': 627, '45+': 28, '<25': 260}
+
+Training out-of-fold scores (a minute or two each)...
+Sanity check: ROC-AUC of the out-of-fold scores 0.721 (Task 13 calibrated model: about 0.72. A big difference means something differs from Task 13)
+
+================================================================================
+VERSION: attrition v2 as released
+================================================================================
+Group results (percent; calib_gap = average score minus real rate, in points):
+attribute  group    n  leavers  real_rate  avg_score  high_share  recall_high  false_alarm_high  precision_high  calib_gap
+   gender Female 1011      157       15.5      0.151        10.1         25.5               7.3            39.2       -0.4
+   gender   Male 1311      182       13.9      0.152        10.1         26.4               7.5            36.1        1.3
+   gender  Other   61       10       16.4      0.147         6.6         30.0               2.0            75.0       -1.7
+ age_band  25-34 1468      211       14.4      0.151        10.2         28.4               7.2            40.0        0.7
+ age_band  35-44  627       97       15.5      0.151         9.4         24.7               6.6            40.7       -0.4
+ age_band    45+   28        3       10.7      0.105         3.6          0.0               4.0             0.0       -0.2
+ age_band    <25  260       38       14.6      0.159        11.2         18.4               9.9            24.1        1.3
+
+Gaps against the reference group (points; the interval is a 95% bootstrap):
+attribute  group reference           metric  gap_pp  ci_low_pp  ci_high_pp verdict
+   gender Female      Male       high_share    -0.1       -2.4         2.5      OK
+   gender Female      Male      recall_high    -0.9       -9.6         7.9      OK
+   gender Female      Male false_alarm_high    -0.3       -2.6         2.3      OK
+   gender Female      Male        calib_gap    -1.7       -4.5         1.1      OK
+   gender  Other      Male       high_share    -3.6       -9.2         4.1 UNCLEAR
+   gender  Other      Male      recall_high     3.6      -25.3        32.9 UNCLEAR
+   gender  Other      Male false_alarm_high    -5.6       -8.8        -0.7   WATCH
+   gender  Other      Male        calib_gap    -3.0      -12.8         5.3      OK
+ age_band  35-44     25-34       high_share    -0.8       -3.4         1.8      OK
+ age_band  35-44     25-34      recall_high    -3.7      -13.5         6.4 UNCLEAR
+ age_band  35-44     25-34 false_alarm_high    -0.6       -2.9         2.0      OK
+ age_band  35-44     25-34        calib_gap    -1.1       -4.1         2.0      OK
+ age_band    45+     25-34       high_share    -6.6      -11.4         2.0 UNCLEAR
+ age_band    45+     25-34      recall_high   -28.4      -33.9       -22.1   ALERT
+ age_band    45+     25-34 false_alarm_high    -3.2       -8.2         6.6 UNCLEAR
+ age_band    45+     25-34        calib_gap    -1.0      -14.2        10.5      OK
+ age_band    <25     25-34       high_share     0.9       -3.0         4.9      OK
+ age_band    <25     25-34      recall_high   -10.0      -23.1         4.9 UNCLEAR
+ age_band    <25     25-34 false_alarm_high     2.8       -1.3         7.2      OK
+ age_band    <25     25-34        calib_gap     0.6       -4.0         4.8      OK
+
+================================================================================
+VERSION: attrition v2 refitted WITHOUT experience years
+================================================================================
+Group results (percent; calib_gap = average score minus real rate, in points):
+attribute  group    n  leavers  real_rate  avg_score  high_share  recall_high  false_alarm_high  precision_high  calib_gap
+   gender Female 1011      157       15.5      0.151         9.8         26.8               6.7            42.4       -0.4
+   gender   Male 1311      182       13.9      0.152        10.3         26.4               7.7            35.6        1.4
+   gender  Other   61       10       16.4      0.148         8.2         40.0               2.0            80.0       -1.6
+ age_band  25-34 1468      211       14.4      0.153        10.3         28.9               7.2            40.4        0.9
+ age_band  35-44  627       97       15.5      0.148         8.9         25.8               5.8            44.6       -0.7
+ age_band    45+   28        3       10.7      0.101         3.6          0.0               4.0             0.0       -0.6
+ age_band    <25  260       38       14.6      0.162        11.9         21.1              10.4            25.8        1.6
+
+Gaps against the reference group (points; the interval is a 95% bootstrap):
+attribute  group reference           metric  gap_pp  ci_low_pp  ci_high_pp verdict
+   gender Female      Male       high_share    -0.5       -3.0         2.0      OK
+   gender Female      Male      recall_high     0.4       -8.8         9.3      OK
+   gender Female      Male false_alarm_high    -1.0       -3.4         1.4      OK
+   gender Female      Male        calib_gap    -1.7       -4.5         1.1      OK
+   gender  Other      Male       high_share    -2.1       -8.4         6.3      OK
+   gender  Other      Male      recall_high    13.6      -17.4        47.5 UNCLEAR
+   gender  Other      Male false_alarm_high    -5.7       -9.0        -0.8   WATCH
+   gender  Other      Male        calib_gap    -3.0      -12.9         5.2      OK
+ age_band  35-44     25-34       high_share    -1.4       -4.1         1.4      OK
+ age_band  35-44     25-34      recall_high    -3.1      -13.3         7.9 UNCLEAR
+ age_band  35-44     25-34 false_alarm_high    -1.3       -3.7         1.2      OK
+ age_band  35-44     25-34        calib_gap    -1.6       -4.6         1.5      OK
+ age_band    45+     25-34       high_share    -6.7      -11.5         2.2 UNCLEAR
+ age_band    45+     25-34      recall_high   -28.9      -34.6       -23.0   ALERT
+ age_band    45+     25-34 false_alarm_high    -3.2       -8.3         6.8 UNCLEAR
+ age_band    45+     25-34        calib_gap    -1.5      -14.9        10.0      OK
+ age_band    <25     25-34       high_share     1.6       -2.5         5.6      OK
+ age_band    <25     25-34      recall_high    -7.9      -21.6         7.0 UNCLEAR
+ age_band    <25     25-34 false_alarm_high     3.2       -0.8         7.2 UNCLEAR
+ age_band    <25     25-34        calib_gap     0.7       -3.7         5.0      OK
+
+================================================================================
+STAND-IN TEST: is total experience years a stand-in for age?
+================================================================================
+Spearman correlation with age, top 6: {'total_experience_years': 0.73, 'job_level': 0.61, 'annual_fixed_pay': 0.54, 'tenure_months': 0.36, 'raises_received': 0.34, 'months_since_last_promotion': 0.24}
+total_experience_years vs age: rho 0.73 | rank among 25 numeric columns: 1
+Recovering from the model inputs, with experience: gender ROC-AUC 0.517 (0.5 = cannot tell), age R2 0.538 (0 = cannot tell)
+Recovering from the model inputs, without experience: gender ROC-AUC 0.518 (0.5 = cannot tell), age R2 0.520 (0 = cannot tell)
+
+OVERALL ACCURACY (rows with gender and age):
+  as released:        AUC 0.721  top-10% precision 0.381  recall 0.261
+  without experience: AUC 0.721  top-10% precision 0.393  recall 0.269
+  AUC cost of dropping experience: +0.000
+PRIMARY MEASURES (recall and false alarms): as released {'ALERT': 1, 'WATCH': 1, 'UNCLEAR': 4, 'OK': 4, 'NO DATA': 0, 'largest_primary_gap_pp': 28.4}  |  without experience {'ALERT': 1, 'WATCH': 1, 'UNCLEAR': 5, 'OK': 3, 'NO DATA': 0, 'largest_primary_gap_pp': 28.9}
+DECISION RULE (fewer WATCH/ALERT and AUC cost of at most 0.01): -> keep experience years
+
+The 430 current employees: 333 are in the protected file
+Share flagged High, by gender (no outcomes exist yet, so this is not an error-rate test): {'Female': {'mean': 0.084, 'size': 143}, 'Male': {'mean': 0.073, 'size': 179}, 'Other': {'mean': 0.091, 'size': 11}}
+Share flagged High, by age band: {'25-34': {'mean': 0.08, 'size': 213}, '35-44': {'mean': 0.073, 'size': 96}, '45+': {'mean': 0.0, 'size': 4}, '<25': {'mean': 0.1, 'size': 20}}
